@@ -1,0 +1,6 @@
+Audit_Scope,Target_Fields,Duplicate_Count,Duplicate_Percentage,Integrity_Status,Interpretation
+Complete Row,All 14 Columns,0,0.0,PASSED,No identical transaction records exist across the entire dataset.
+Primary Key,OrderID,0,0.0,PASSED,"100% unique primary key integrity. All 1,200 OrderIDs are distinct."
+Fulfillment Key,TrackingNumber,0,0.0,PASSED,"1,200 unique tracking numbers. Each order corresponds to an individual parcel."
+Composite Business Key,CustomerID + Date + Product,0,0.0,PASSED,"Zero multi-order collisions for the same customer, date, and product on the same day."
+Customer Repeat Behavior,CustomerID,11,0.93,NORMAL_EXPECTED,"1189 unique customers; 11 customers placed 2 repeat orders. Legitimate commercial customer retention behavior, NOT duplicate errors."
