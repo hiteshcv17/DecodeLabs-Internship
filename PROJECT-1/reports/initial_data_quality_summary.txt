@@ -1,0 +1,140 @@
+================================================================================
+DECODELABS INDUSTRIAL TRAINING PROJECT 1: DATA CLEANING & PREPARATION
+INITIAL DATA QUALITY AUDIT & EXPLORATORY SUMMARY REPORT
+================================================================================
+Generated Date: 2026-11-25
+Dataset File  : data/raw/Dataset for Data Analytics.xlsx
+Dataset Format: Microsoft Excel (.xlsx), Sheet 'Sheet1'
+Auditor       : Senior Data Analyst & Technical Mentor
+
+--------------------------------------------------------------------------------
+1. DATASET OVERVIEW & STRUCTURAL INTEGRITY
+--------------------------------------------------------------------------------
+- Total Records (Rows)   : 1,200
+- Total Columns          : 14
+- Total Data Cells       : 16,800
+- Total Non-Null Cells   : 16,491 (98.16%)
+- Total Missing Cells    : 309 (1.84%)
+- Primary Identifier     : OrderID (Prefix 'ORD', sequence ORD200000 to ORD201199)
+- Target Date Span       : 2023-01-01 to 2025-06-30 (912 days span)
+
+Column Inventory and Data Types:
+  1.  OrderID         : object (string)   - 1,200 non-null (100.0%)
+  2.  Date            : datetime64[us]    - 1,200 non-null (100.0%)
+  3.  CustomerID      : object (string)   - 1,200 non-null (100.0%)
+  4.  Product         : object (string)   - 1,200 non-null (100.0%)
+  5.  Quantity        : int64 (integer)   - 1,200 non-null (100.0%)
+  6.  UnitPrice       : float64 (float)   - 1,200 non-null (100.0%)
+  7.  ShippingAddress : object (string)   - 1,200 non-null (100.0%)
+  8.  PaymentMethod   : object (string)   - 1,200 non-null (100.0%)
+  9.  OrderStatus     : object (string)   - 1,200 non-null (100.0%)
+  10. TrackingNumber  : object (string)   - 1,200 non-null (100.0%)
+  11. ItemsInCart     : int64 (integer)   - 1,200 non-null (100.0%)
+  12. CouponCode      : object (string)   - 891 non-null (74.25%), 309 missing (25.75%)
+  13. ReferralSource  : object (string)   - 1,200 non-null (100.0%)
+  14. TotalPrice      : float64 (float)   - 1,200 non-null (100.0%)
+
+--------------------------------------------------------------------------------
+2. MISSING-VALUE ANALYSIS
+--------------------------------------------------------------------------------
+- Columns with NO missing values (13 columns / 92.86%):
+  OrderID, Date, CustomerID, Product, Quantity, UnitPrice, ShippingAddress,
+  PaymentMethod, OrderStatus, TrackingNumber, ItemsInCart, ReferralSource, TotalPrice.
+
+- Columns with missing values (1 column / 7.14%):
+  * CouponCode: 309 missing values (25.75% of total rows)
+
+Detailed Pattern Analysis of CouponCode Missingness:
+  - Active coupon codes present in dataset:
+    * FREESHIP : 313 occurrences (26.08%)
+    * WINTER15 : 292 occurrences (24.33%)
+    * SAVE10   : 286 occurrences (23.83%)
+    * Missing  : 309 occurrences (25.75%)
+  - Business Interpretation:
+    Missing values in CouponCode do NOT indicate data loss or corruption.
+    Rather, they represent natural commercial transactions where the customer
+    completed checkout without applying a promotional coupon code.
+  - Recommendation for Phase 3 (Cleaning):
+    Do NOT delete these 309 rows. Impute missing entries as 'NO_COUPON'.
+
+--------------------------------------------------------------------------------
+3. DUPLICATE & IDENTIFIER INTEGRITY ANALYSIS
+--------------------------------------------------------------------------------
+- Exact Duplicate Rows        : 0 (Zero complete row duplicates)
+- Duplicate OrderIDs          : 0 (1,200 unique OrderIDs, 100% unique primary key)
+- Unique Customer IDs         : 1,189 unique customer accounts
+  * Single-order customers    : 1,178 customers (99.08%)
+  * Repeat-order customers    : 11 customers placed exactly 2 orders (0.92%)
+  * Business Assessment: Repeat customers are legitimate and expected in e-commerce.
+- Repeated Categorical Values : Expected categorical grouping across products,
+  payment channels, order statuses, and referral sources.
+
+--------------------------------------------------------------------------------
+4. DATE & TEMPORAL AUDIT
+--------------------------------------------------------------------------------
+- Target Column               : Date
+- Inferred / Parsed Dtype     : datetime64[us]
+- Total Missing Dates         : 0 (0.00%)
+- Total Invalid Dates         : 0 (0.00%)
+- Earliest Date Recorded      : 2023-01-01
+- Latest Date Recorded        : 2025-06-30
+- Format Consistency in File  : Native Excel date objects formatted as YYYY-MM-DD.
+- Recommendation: Ensure explicit date standardization to 'YYYY-MM-DD' ISO format.
+
+--------------------------------------------------------------------------------
+5. NUMERICAL & CALCULATION INTEGRITY AUDIT
+--------------------------------------------------------------------------------
+Summary Statistics:
+  * Quantity:
+    - Min: 1, Max: 5, Mean: 3.01, Median: 3.00, Std: 1.41
+    - Zero values: 0, Negative values: 0
+    - Outliers (IQR method): 0
+  * UnitPrice:
+    - Min: $11.39, Max: $699.93, Mean: $354.21, Median: $354.02, Std: $196.88
+    - Zero values: 0, Negative values: 0
+    - Outliers (IQR method): 0
+  * TotalPrice:
+    - Min: $11.39, Max: $3,499.65, Mean: $1,067.87, Median: $874.52, Std: $846.12
+    - Zero values: 0, Negative values: 0
+    - Outliers (IQR method): 8 transactions (> $3,330.41)
+    - Outlier Assessment: Legitimate purchases of high-quantity high-ticket items
+      (e.g., 5 Laptops @ $699.93 = $3,499.65). Do NOT remove.
+  * ItemsInCart:
+    - Min: 1, Max: 10, Mean: 5.48, Median: 5.00, Std: 2.87
+    - Zero values: 0, Negative values: 0
+    - Logical check (Quantity <= ItemsInCart): 100% satisfied (0 violations).
+
+Mathematical Integrity Verification:
+  Formula Checked: Quantity * UnitPrice == TotalPrice
+  - Max absolute difference: 4.55e-13 (attributable to IEEE 754 binary floating point)
+  - Records with difference > $0.01: 0 (0.00%)
+  - Conclusion: Calculation integrity is 100% sound. Coupons did not alter line TotalPrice.
+
+--------------------------------------------------------------------------------
+6. CATEGORICAL DISTRIBUTION & TEXT AUDIT
+--------------------------------------------------------------------------------
+- Product (7 distinct items):
+  Printer (181), Tablet (179), Chair (178), Laptop (173), Desk (170), Monitor (163), Phone (156)
+- PaymentMethod (5 distinct channels):
+  Online (258), Cash (246), Credit Card (234), Debit Card (232), Gift Card (230)
+- OrderStatus (5 distinct states):
+  Cancelled (250), Returned (247), Pending (237), Shipped (235), Delivered (231)
+- ReferralSource (5 distinct channels):
+  Instagram (259), Email (250), Google (241), Facebook (228), Referral (222)
+- Text Formatting:
+  No leading or trailing whitespace detected in raw text cells. Casing is consistent.
+
+--------------------------------------------------------------------------------
+7. ACTIONABLE AUDIT SUMMARY & NEXT STEPS FOR CLEANING (PHASE 3)
+--------------------------------------------------------------------------------
+1. Strategic Imputation:
+   Impute CouponCode missing values (309 rows) as 'NO_COUPON' to maintain record integrity.
+2. Type Standardization:
+   Cast OrderID, CustomerID, ShippingAddress, TrackingNumber, CouponCode as string.
+   Cast Date explicitly to datetime and format as YYYY-MM-DD.
+   Cast Quantity and ItemsInCart to Int64.
+   Cast UnitPrice and TotalPrice to float rounded to 2 decimal places.
+3. Verification Suite:
+   Automate unit tests checking zero duplicates, zero nulls after imputation,
+   and 100% mathematical consistency.
+================================================================================
