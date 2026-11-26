@@ -1,0 +1,14 @@
+Check_Name,Expected_Condition,Actual_Result,Status,Explanation
+Zero Duplicate OrderIDs,0 duplicate OrderIDs (100% unique primary keys),0 duplicate OrderIDs detected,PASS,"Mandatory DecodeLabs PPT Requirement: Zero duplicate IDs verified across all 1,200 records."
+Zero Null OrderIDs,0 null or blank OrderIDs,0 null OrderIDs detected,PASS,"Primary key column contains zero null, empty, or missing values."
+OrderID Schema Format,100% match to regex pattern '^ORD\d{6}$',0 malformed OrderIDs,PASS,"All 1,200 OrderIDs strictly adhere to the standardized 'ORD######' syntax."
+Zero Missing Dates,0 missing or null Date values,0 missing Date cells,PASS,Every record contains an explicitly populated transaction date.
+Zero Invalid Dates,0 invalid or unparseable calendar dates,0 invalid dates,PASS,All dates represent mathematically valid Gregorian calendar dates.
+Zero Incorrectly Formatted Dates,0 dates violating ISO 'YYYY-MM-DD' format,0 non-compliant dates,PASS,Mandatory DecodeLabs PPT Requirement: 100% of exported dates follow strict YYYY-MM-DD formatting.
+Zero Remaining Missing Values,0 missing values across all 14 columns,0 null cells remaining,PASS,Missing CouponCode values were strategically imputed as 'NOT PROVIDED / NO COUPON'; 100% completeness verified.
+Numerical Data Types,"Quantity: int, ItemsInCart: int, UnitPrice: float, TotalPrice: float","Quantity: int64, ItemsInCart: int64, UnitPrice: float64, TotalPrice: float64",PASS,All numerical columns strictly conform to their expected integer and floating-point data types.
+Positive Numerical Boundaries,"Quantity > 0, UnitPrice > 0, TotalPrice > 0",All positive,PASS,Zero negative or zero pricing/quantity values detected across the dataset.
+Cart Logical Consistency,Quantity <= ItemsInCart across 100% of records,0 records violating cart bound,PASS,Logical constraint verified: item order quantity never exceeds the total items in cart.
+TotalPrice Calculation Consistency,Quantity * UnitPrice == TotalPrice (within $0.01 tolerance),0 calculation mismatches,PASS,"Line-item financial verification passed: TotalPrice equals Quantity * UnitPrice across all 1,200 records."
+Zero Complete Duplicate Rows,0 exact duplicate rows across all 14 columns,0 duplicate rows detected,PASS,Every record represents a unique transaction.
+Record Count & Integrity Preservation,Exactly 1200 records preserved (0 unexplained drops),1200 records present in cleaned dataset,PASS,All 1200 original records preserved. Net records removed: 0. Zero data loss verified.
