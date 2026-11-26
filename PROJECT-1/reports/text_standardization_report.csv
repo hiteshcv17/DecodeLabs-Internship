@@ -1,0 +1,10 @@
+Column,Unique_Count,Whitespace_Violations,Casing_Convention,Standardization_Status
+OrderID,1200,0,UPPERCASE,PASSED
+CustomerID,1189,0,UPPERCASE,PASSED
+Product,7,0,Title Case,PASSED
+ShippingAddress,655,0,Standardized Address,PASSED
+PaymentMethod,5,0,Title Case,PASSED
+OrderStatus,5,0,Title Case,PASSED
+TrackingNumber,1200,0,UPPERCASE,PASSED
+CouponCode,4,0,UPPERCASE,PASSED
+ReferralSource,5,0,Title Case,PASSED
