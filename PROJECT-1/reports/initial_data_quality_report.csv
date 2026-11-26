@@ -1,0 +1,15 @@
+Column,Data_Type,Total_Records,Non_Null_Count,Missing_Count,Missing_Percentage,Unique_Values,Min_Value,Max_Value,Zero_Count,Negative_Count,Outlier_Count_IQR,Data_Quality_Status,Comments_Observations
+OrderID,str,1200,1200,0,0.0,1200,N/A,N/A,0,0,N/A,PASSED,1200 unique records. Primary key integrity 100% verified. Zero duplicate OrderIDs.
+Date,datetime64[us],1200,1200,0,0.0,671,2023-01-01,2025-06-30,0,0,0,PASSED,100% complete datetime timestamps from 2023-01-01 to 2025-06-30. Zero missing or invalid dates.
+CustomerID,str,1200,1200,0,0.0,1189,N/A,N/A,0,0,N/A,PASSED,1189 unique customer IDs. 11 customers placed 2 repeat orders (normal commercial behavior).
+Product,str,1200,1200,0,0.0,7,N/A,N/A,0,0,N/A,PASSED,7 distinct valid categorical categories. No leading/trailing whitespace detected.
+Quantity,int64,1200,1200,0,0.0,5,1.0,5.0,0,0,0,PASSED,"Non-negative numeric range [1.0, 5.0]. Zero negative or invalid values."
+UnitPrice,float64,1200,1200,0,0.0,1193,11.39,699.93,0,0,0,PASSED,"Non-negative numeric range [11.39, 699.93]. Zero negative or invalid values."
+ShippingAddress,str,1200,1200,0,0.0,655,N/A,N/A,0,0,N/A,PASSED,655 distinct valid categorical categories. No leading/trailing whitespace detected.
+PaymentMethod,str,1200,1200,0,0.0,5,N/A,N/A,0,0,N/A,PASSED,5 distinct valid categorical categories. No leading/trailing whitespace detected.
+OrderStatus,str,1200,1200,0,0.0,5,N/A,N/A,0,0,N/A,PASSED,5 distinct valid categorical categories. No leading/trailing whitespace detected.
+TrackingNumber,str,1200,1200,0,0.0,1200,N/A,N/A,0,0,N/A,PASSED,1200 distinct valid categorical categories. No leading/trailing whitespace detected.
+ItemsInCart,int64,1200,1200,0,0.0,10,1.0,10.0,0,0,0,PASSED,"Non-negative numeric range [1.0, 10.0]. Zero negative or invalid values."
+CouponCode,str,1200,891,309,25.75,3,N/A,N/A,0,0,N/A,ATTENTION_REQUIRED,309 missing values (25.75%). Missing represents customers who checked out without applying a coupon code. Recommend imputing as NO_COUPON.
+ReferralSource,str,1200,1200,0,0.0,5,N/A,N/A,0,0,N/A,PASSED,5 distinct valid categorical categories. No leading/trailing whitespace detected.
+TotalPrice,float64,1200,1200,0,0.0,1195,11.39,3456.4,0,0,8,PASSED,Matches Quantity * UnitPrice across all 1200 rows. 8 statistical high-value outliers (max 3456.4) are legitimate transactions.
