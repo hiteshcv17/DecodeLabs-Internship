@@ -1,0 +1,6 @@
+Field,Dtype,Min_Value,Max_Value,Negative_Zero_Count,Decimal_Places_Max,Validation_Status
+Quantity,int64,1.0,5.0,0,0,PASSED
+UnitPrice,float64,11.39,699.93,0,2,PASSED
+TotalPrice,float64,11.39,3456.4,0,2,PASSED
+ItemsInCart,int64,1.0,10.0,0,0,PASSED
+Calculation_Accuracy (Qty*UnitPrice==TotalPrice),boolean_diff,0.0,0.0,0,2,PASSED
