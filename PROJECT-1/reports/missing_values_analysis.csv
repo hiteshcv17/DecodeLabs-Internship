@@ -1,0 +1,15 @@
+Column,Data_Type,Total_Records,Missing_Count,Missing_Percentage,Missingness_Type,Recommended_Action
+OrderID,str,1200,0,0.0,None (Complete),No action required
+Date,datetime64[us],1200,0,0.0,None (Complete),No action required
+CustomerID,str,1200,0,0.0,None (Complete),No action required
+Product,str,1200,0,0.0,None (Complete),No action required
+Quantity,int64,1200,0,0.0,None (Complete),No action required
+UnitPrice,float64,1200,0,0.0,None (Complete),No action required
+ShippingAddress,str,1200,0,0.0,None (Complete),No action required
+PaymentMethod,str,1200,0,0.0,None (Complete),No action required
+OrderStatus,str,1200,0,0.0,None (Complete),No action required
+TrackingNumber,str,1200,0,0.0,None (Complete),No action required
+ItemsInCart,int64,1200,0,0.0,None (Complete),No action required
+CouponCode,str,1200,309,25.75,Commercial Optionality / Uncertainty (MNAR/MAR),Strategic categorical imputation preserving uncertainty
+ReferralSource,str,1200,0,0.0,None (Complete),No action required
+TotalPrice,float64,1200,0,0.0,None (Complete),No action required
