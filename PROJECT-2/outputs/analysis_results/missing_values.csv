@@ -1,0 +1,15 @@
+column_name,non_null_count,missing_count,missing_percentage,high_missingness_flag
+OrderID,1200,0,0.0,False
+Date,1200,0,0.0,False
+CustomerID,1200,0,0.0,False
+Product,1200,0,0.0,False
+Quantity,1200,0,0.0,False
+UnitPrice,1200,0,0.0,False
+ShippingAddress,1200,0,0.0,False
+PaymentMethod,1200,0,0.0,False
+OrderStatus,1200,0,0.0,False
+TrackingNumber,1200,0,0.0,False
+ItemsInCart,1200,0,0.0,False
+CouponCode,891,309,25.75,True
+ReferralSource,1200,0,0.0,False
+TotalPrice,1200,0,0.0,False
