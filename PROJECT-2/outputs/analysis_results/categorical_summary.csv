@@ -1,0 +1,27 @@
+column_name,category,count,percentage,non_null_count,unique_values
+Product,Printer,181,15.08,1200,7
+Product,Tablet,179,14.92,1200,7
+Product,Chair,178,14.83,1200,7
+Product,Laptop,173,14.42,1200,7
+Product,Desk,170,14.17,1200,7
+Product,Monitor,163,13.58,1200,7
+Product,Phone,156,13.0,1200,7
+PaymentMethod,Online,258,21.5,1200,5
+PaymentMethod,Cash,246,20.5,1200,5
+PaymentMethod,Credit Card,234,19.5,1200,5
+PaymentMethod,Debit Card,232,19.33,1200,5
+PaymentMethod,Gift Card,230,19.17,1200,5
+OrderStatus,Cancelled,250,20.83,1200,5
+OrderStatus,Returned,247,20.58,1200,5
+OrderStatus,Pending,237,19.75,1200,5
+OrderStatus,Shipped,235,19.58,1200,5
+OrderStatus,Delivered,231,19.25,1200,5
+CouponCode,FREESHIP,313,26.08,1200,4
+CouponCode,No Coupon,309,25.75,1200,4
+CouponCode,WINTER15,292,24.33,1200,4
+CouponCode,SAVE10,286,23.83,1200,4
+ReferralSource,Instagram,259,21.58,1200,5
+ReferralSource,Email,250,20.83,1200,5
+ReferralSource,Google,241,20.08,1200,5
+ReferralSource,Facebook,228,19.0,1200,5
+ReferralSource,Referral,222,18.5,1200,5
