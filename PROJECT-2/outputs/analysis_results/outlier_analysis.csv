@@ -1,0 +1,5 @@
+column_name,method,sample_size,q1,q3,iqr,iqr_lower_fence,iqr_upper_fence,iqr_outlier_count,iqr_outlier_pct,zscore_gt3_count,min_observed,max_observed,assessment
+Quantity,1.5*IQR and |Z-score| > 3.0,1200,2.0,4.0,2.0,-1.0,7.0,0,0.0,0,1.0,5.0,No outliers
+UnitPrice,1.5*IQR and |Z-score| > 3.0,1200,186.0625,521.57,335.5075,-317.1987,1024.8312,0,0.0,0,11.39,699.93,No outliers
+ItemsInCart,1.5*IQR and |Z-score| > 3.0,1200,4.0,7.0,3.0,-0.5,11.5,0,0.0,0,1.0,10.0,No outliers
+TotalPrice,1.5*IQR and |Z-score| > 3.0,1200,410.52,1578.475,1167.955,-1341.4125,3330.4075,8,0.67,0,11.39,3456.4,Valid extreme observations (Quantity=5 with high UnitPrice); retained
