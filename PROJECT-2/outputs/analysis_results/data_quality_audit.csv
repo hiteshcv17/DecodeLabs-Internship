@@ -1,0 +1,15 @@
+check_category,check_name,method,affected_rows,status,classification,details
+Consistency,Leading/trailing whitespace in string columns,Compare str(val) != str(val).strip() on non-null string columns,0,Pass,Clean,None found.
+Consistency,Categorical capitalization/spelling consistency,Compare nunique(raw) vs nunique(strip().lower()) for categorical columns,0,Pass,Clean,All categorical values have consistent casing.
+Consistency,Date parsing & validity,pd.to_datetime(errors='coerce') and inspect min/max bounds,0,Pass,Clean,0 unparseable dates; range 2023-01-01 to 2025-06-30.
+Numerical Validation,Negative values in numeric columns,"Count values < 0 across Quantity, UnitPrice, ItemsInCart, TotalPrice",0,Pass,Clean,No negative values found in any numeric column.
+Numerical Validation,Zero values in numeric columns,"Count values == 0 across Quantity, UnitPrice, ItemsInCart, TotalPrice",0,Pass,Clean,No zero values found in any numeric column.
+Numerical Validation,"TotalPrice == round(Quantity * UnitPrice, 2)",Compare TotalPrice rounded to 2 decimals with Quantity * UnitPrice,0,Pass,Clean,"Exact match for all 1,200 rows; note that CouponCode discounts are not deducted from TotalPrice."
+Numerical Validation,ItemsInCart >= Quantity,Count rows where ItemsInCart < Quantity,0,Pass,Clean,0 rows have ItemsInCart < Quantity.
+Domain Consistency,TrackingNumber present on Cancelled/Pending orders,"Count rows where OrderStatus in ['Cancelled', 'Pending'] and TrackingNumber is non-null",487,Review,Potential Anomaly,250 Cancelled and 237 Pending orders have a TrackingNumber assigned (may reflect pre-generated labels or synthetic data).
+Domain Consistency,Discount CouponCode with unadjusted TotalPrice,Count rows with SAVE10 or WINTER15 where TotalPrice == Quantity * UnitPrice,578,Review,Potential Anomaly,286 SAVE10 and 292 WINTER15 rows have TotalPrice == Quantity * UnitPrice (gross before discount or UnitPrice already net).
+Domain Consistency,Uniform 'Main St' suffix in ShippingAddress,Count rows where ShippingAddress ends with 'Main St',1200,Review,Potential Anomaly,"All 1,200 rows use '<number> Main St' format (655 unique addresses), indicating synthetic/anonymized addresses."
+Outlier Detection,Outliers in Quantity (IQR & Z-score),1.5*IQR fence and |Z-score| > 3.0,0,Pass,Clean,"IQR outliers: 0 (fence [-1.00, 7.00]); |Z|>3 outliers: 0."
+Outlier Detection,Outliers in UnitPrice (IQR & Z-score),1.5*IQR fence and |Z-score| > 3.0,0,Pass,Clean,"IQR outliers: 0 (fence [-317.20, 1024.83]); |Z|>3 outliers: 0."
+Outlier Detection,Outliers in ItemsInCart (IQR & Z-score),1.5*IQR fence and |Z-score| > 3.0,0,Pass,Clean,"IQR outliers: 0 (fence [-0.50, 11.50]); |Z|>3 outliers: 0."
+Outlier Detection,Outliers in TotalPrice (IQR & Z-score),1.5*IQR fence and |Z-score| > 3.0,8,Review,Potential Anomaly (Valid Extreme Value),"IQR outliers: 8 (fence [-1341.41, 3330.41]); |Z|>3 outliers: 0."
