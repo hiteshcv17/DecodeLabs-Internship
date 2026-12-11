@@ -1,0 +1,7 @@
+variable_1,variable_2,sample_size,pearson_r,pearson_strength,spearman_rho,spearman_strength
+Quantity,UnitPrice,1200,0.0146,Weak / Negligible,0.015,Weak / Negligible
+Quantity,ItemsInCart,1200,0.6501,Moderate,0.6365,Moderate
+Quantity,TotalPrice,1200,0.6153,Moderate,0.5993,Moderate
+UnitPrice,ItemsInCart,1200,0.0006,Weak / Negligible,0.0044,Weak / Negligible
+UnitPrice,TotalPrice,1200,0.7171,Strong,0.7554,Strong
+ItemsInCart,TotalPrice,1200,0.3925,Moderate,0.365,Moderate
