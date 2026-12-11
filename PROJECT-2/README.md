@@ -1,87 +1,188 @@
-# DecodeLabs – Data Analytics Project 2: Exploratory Data Analysis (EDA)
+# Exploratory Data Analysis (EDA) | DecodeLabs Project 2
 
-## Project Objective
-Perform a rigorous, reproducible Exploratory Data Analysis (EDA) on the supplied e-commerce order dataset, progressing through dataset discovery, data quality auditing, documented cleaning, descriptive statistics, univariate/bivariate pattern analysis, publication-quality visualization, and analytical storytelling.
+**DecodeLabs Data Analytics Internship · Project 02**
 
-## Dataset Source & Filename
-- **Original Dataset (Unmodified):** `Dataset for Data Analytics.xlsx` (`Sheet1`, `1,200` rows × `14` columns, spanning `2023-01-01` to `2025-06-30`)
-- **Cleaned Working Dataset:** `data/processed/cleaned_dataset.csv` (`1,200` rows × `14` columns, `0` missing values, `0` exact duplicates)
+## Project Overview
 
-## Tools & Libraries
-- **Python:** `3.14.3`
-- **Libraries:** `pandas` (`3.0.2`), `openpyxl` (`3.1.5`), `matplotlib` (`3.11.2`), `pillow` (`12.2.0`)
+Exploratory Data Analysis (EDA) is a fundamental stage of the data analytics process that transforms raw or prepared data into meaningful observations.
+
+This project focuses on systematically exploring a dataset to understand its underlying structure, identify patterns and trends, examine variable distributions, detect potential outliers, and uncover relationships between different attributes.
+
+The objective is not simply to generate charts or calculate statistics, but to understand what the data represents and communicate meaningful findings through structured analysis and visualization.
+
+Using Python and its data analysis ecosystem, this project follows a systematic EDA workflow, progressing from dataset inspection and data quality assessment to descriptive statistics, analytical exploration, visualization, and evidence-based conclusions.
+
+## Objectives
+
+- Understand the structure, dimensions, and characteristics of the dataset.
+- Examine missing values, duplicate records, and potential data-quality issues.
+- Calculate descriptive statistics to summarize numerical and categorical variables.
+- Explore individual variable distributions and relationships between attributes.
+- Identify trends, patterns, correlations, and potential outliers.
+- Create meaningful visualizations to communicate analytical observations.
+- Document findings and develop conclusions supported by the available data.
+
+## Analytical Workflow
+
+The project follows a structured, multi-stage analytical process:
+
+| Stage | Analysis |
+|---|---|
+| 01 | Dataset inspection and understanding |
+| 02 | Data quality assessment |
+| 03 | Data preparation and cleaning |
+| 04 | Descriptive statistical analysis |
+| 05 | Univariate and bivariate exploration |
+| 06 | Data visualization and pattern identification |
+| 07 | Key findings and analytical insights |
+| 08 | Final reporting and validation |
+
+## Technology Stack
+
+- **Python** – Core programming language
+- **Pandas** – Data manipulation and analysis
+- **NumPy** – Numerical computations
+- **Matplotlib** – Data visualization
+- **Seaborn** – Statistical visualization
+- **Jupyter Notebook** – Interactive analysis and documentation
+
+## Key Analytical Techniques
+
+### Descriptive Statistics
+- Mean, median, and mode
+- Count and frequency distributions
+- Standard deviation and variance
+- Minimum, maximum, and range
+- Quartiles and interquartile range (IQR)
+
+### Exploratory Analysis
+- Univariate analysis
+- Bivariate analysis
+- Distribution analysis
+- Correlation analysis
+- Categorical frequency analysis
+- Outlier investigation
+- Trend and pattern identification
+
+### Data Visualization
+Visual representations are used to make patterns and distributions easier to interpret. Depending on the dataset, the analysis may include:
+
+- Histograms
+- Box plots
+- Bar charts
+- Scatter plots
+- Correlation heatmaps
+- Trend and time-series plots
 
 ## Project Structure
+
 ```text
-DecodeLabs_Data_Analytics_Project_2/
-├── Dataset for Data Analytics.xlsx          # Original raw dataset (untouched)
-├── README.md                                # Project overview and usage instructions
-├── requirements.txt                         # Pinned Python dependencies
+PROJECT-2/
+│
 ├── data/
+│   ├── raw/
 │   └── processed/
-│       └── cleaned_dataset.csv              # Cleaned working copy
+│
+├── notebooks/
+│   └── eda_analysis.ipynb
+│
+├── src/
+│
 ├── outputs/
-│   ├── analysis_results/                    # CSV summaries & audit logs
-│   │   ├── data_dictionary.csv
-│   │   ├── missing_values.csv
-│   │   ├── duplicate_audit.csv
-│   │   ├── data_quality_audit.csv
-│   │   ├── cleaning_log.csv
-│   │   ├── numerical_summary.csv
-│   │   ├── categorical_summary.csv
-│   │   ├── date_summary.csv
-│   │   ├── correlation_matrix.csv
-│   │   └── outlier_analysis.csv
-│   └── charts/                              # High-resolution (300 DPI) PNG charts
-│       ├── eda_01_totalprice_distribution.png
-│       ├── eda_02_categorical_breakdown.png
-│       ├── eda_03_correlation_heatmap.png
-│       ├── eda_04_unitprice_vs_totalprice_by_quantity.png
-│       ├── eda_05_totalprice_by_product_boxplot.png
-│       └── eda_06_monthly_trends.png
-├── reports/                                 # Phase & final Markdown reports
-│   ├── dataset_overview.md
-│   ├── data_quality_report.md
-│   ├── cleaning_report.md
-│   ├── descriptive_statistics_report.md
-│   ├── pattern_analysis.md
-│   ├── visualization_report.md
-│   ├── key_findings.md
-│   ├── insights_and_recommendations.md
-│   └── final_eda_report.md
-└── src/                                     # Modular Python scripts per phase
-    ├── phase1_discovery.py
-    ├── phase2_quality_audit.py
-    ├── phase3_cleaning.py
-    ├── phase4_descriptive_stats.py
-    ├── phase5_exploratory_analysis.py
-    └── phase6_visualizations.py
+│   ├── charts/
+│   └── analysis_results/
+│
+├── reports/
+│
+├── requirements.txt
+└── README.md
 ```
 
-## How to Install Dependencies
+*The structure above represents the intended organization; adjust filenames to match the actual repository.*
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Jupyter Notebook
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/hiteshcv17/DecodeLabs-Internship.git
+```
+
+**2. Navigate to Project 2**
+
+```bash
+cd DecodeLabs-Internship/PROJECT-2
+```
+
+**3. Create a virtual environment**
+
+```bash
+python -m venv .venv
+```
+
+**4. Activate the environment**
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**5. Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## How to Run the Analysis
-Run the scripts in order from the project root directory:
+**6. Launch Jupyter Notebook**
+
 ```bash
-python src/phase1_discovery.py
-python src/phase2_quality_audit.py
-python src/phase3_cleaning.py
-python src/phase4_descriptive_stats.py
-python src/phase5_exploratory_analysis.py
-python src/phase6_visualizations.py
+jupyter notebook
 ```
 
-## Main Findings
-- **Clean Structural Integrity:** `0` exact duplicates, `0` duplicate `OrderID`/`TrackingNumber` values, `0` negative/zero numerical values, and `0` invalid dates. Only `CouponCode` had missing values (`309` rows, `25.75%`), preserved as `"No Coupon"`.
-- **Right-Skewed Order Values:** `TotalPrice` averages `1,053.97` vs. median `823.62` (`IQR = 1,167.96`, max `3,456.40`), driven by `UnitPrice` (`r = 0.7171`) and `Quantity` (`r = 0.6153`).
-- **High Cancellation & Return Share:** `497` of `1,200` orders (`41.42%`) are `Cancelled` (`250`) or `Returned` (`247`).
-- **Domain Caveats:** `TotalPrice` equals `Quantity * UnitPrice` even when `SAVE10`/`WINTER15` coupons are present; all `ShippingAddress` entries end with `"Main St"`; and category/product-price distributions are unusually uniform, indicating synthetic or anonymized sample data.
+Open the EDA notebook and execute the analysis cells in sequence.
 
-## Output Locations
-- **Cleaned Data:** `data/processed/cleaned_dataset.csv`
-- **Tabular Summaries:** `outputs/analysis_results/`
-- **Visualizations:** `outputs/charts/`
-- **Final Report:** `reports/final_eda_report.md`
+## Project Deliverables
+
+The project organizes its analytical outputs into the following categories:
+
+- **Analysis notebook:** Documents the exploratory analysis and calculations.
+- **Processed data:** Contains the prepared dataset, where applicable.
+- **Statistical results:** Stores descriptive summaries and analytical outputs.
+- **Visualizations:** Contains generated charts and plots.
+- **Reports:** Documents data quality, analytical observations, findings, and conclusions.
+
+## Learning Outcomes
+
+Through this project, I developed practical experience in:
+
+- Understanding and interpreting real-world datasets.
+- Applying descriptive statistics to data analysis.
+- Identifying data-quality issues and investigating anomalies.
+- Exploring relationships between variables.
+- Communicating findings through appropriate visualizations.
+- Organizing analytical workflows and documenting results.
+- Developing evidence-based conclusions rather than relying on assumptions.
+
+## Conclusion
+
+This project demonstrates a structured approach to Exploratory Data Analysis, emphasizing the importance of understanding data before drawing conclusions.
+
+By combining statistical techniques, data exploration, and visualization, the analysis provides a foundation for identifying meaningful patterns and generating insights from the dataset.
+
+**Project:** DecodeLabs Data Analytics Internship – Project 2  
+**Focus:** Exploratory Data Analysis (EDA)  
+**Author:** Hitesh C V  
+**GitHub:** [hiteshcv17](https://github.com/hiteshcv17)
+
+---
+
+*This project was developed for educational and practical learning as part of the DecodeLabs Data Analytics Internship.*
