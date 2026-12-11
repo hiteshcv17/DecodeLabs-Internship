@@ -1,0 +1,15 @@
+column_name,data_type,non_null_count,missing_count,unique_count,possible_meaning
+OrderID,str,1200,0,1200,"Unique order identifier (format ORD######; 1,200 unique values)."
+Date,datetime64[us],1200,0,671,Order date (2023-01-01 to 2025-06-30).
+CustomerID,str,1200,0,1189,"Customer identifier (format C#####; 1,189 unique values)."
+Product,str,1200,0,7,Purchased product category (7 distinct item types).
+Quantity,int64,1200,0,5,Number of units ordered for the product (integer 1 to 5).
+UnitPrice,float64,1200,0,1193,Price per unit of the product (float; varies per order).
+ShippingAddress,str,1200,0,655,Street address for shipping (all values end with 'Main St').
+PaymentMethod,str,1200,0,5,Payment method used for the order (5 categories).
+OrderStatus,str,1200,0,5,"Current status of the order (5 categories, e.g., Shipped, Cancelled)."
+TrackingNumber,str,1200,0,1200,Unique shipment tracking identifier (format TRK########).
+ItemsInCart,int64,1200,0,10,Total items in shopping cart (integer 1 to 10; always >= Quantity).
+CouponCode,str,891,309,3,Promotional coupon code applied (3 codes; 309 missing values).
+ReferralSource,str,1200,0,5,Marketing or referral channel (5 categories).
+TotalPrice,float64,1200,0,1195,"Order total amount (equals Quantity * UnitPrice for all 1,200 rows)."
