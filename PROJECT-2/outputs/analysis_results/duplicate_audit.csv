@@ -1,0 +1,8 @@
+check_scope,columns_checked,duplicate_row_count,extra_duplicate_occurrences,unique_values,classification,notes
+Exact full-row duplicates,ALL (14 columns),0,0,1200,Clean,No identical rows found across all 14 columns.
+Identifier column: OrderID,OrderID,0,0,1200,Clean,All 1200 values are unique.
+Identifier column: CustomerID,CustomerID,22,11,1189,Expected / Potential Anomaly,11 repeat-customer orders (22 rows share a CustomerID); normal in order tables unless 1 order per customer is expected.
+Identifier column: TrackingNumber,TrackingNumber,0,0,1200,Clean,All 1200 values are unique.
+Business key: CustomerID + Date,"CustomerID, Date",0,0,1200,Clean,No duplicate combinations found.
+Business key: CustomerID + Date + Product,"CustomerID, Date, Product",0,0,1200,Clean,No duplicate combinations found.
+Business key: Date + Product + UnitPrice + ShippingAddress,"Date, Product, UnitPrice, ShippingAddress",0,0,1200,Clean,No duplicate combinations found.
