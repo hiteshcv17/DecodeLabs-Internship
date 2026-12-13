@@ -1,0 +1,6 @@
+payment_method,order_count,avg_recorded_total_price,recorded_total_price,low_tier_lt_500,mid_tier_500_to_1499,high_tier_ge_1500
+Credit Card,234,1127.55,263847.63,63,98,73
+Gift Card,230,1070.97,246323.92,83,80,67
+Cash,246,1056.04,259786.29,77,106,63
+Online,258,1017.22,262442.94,82,113,63
+Debit Card,232,1001.56,232361.18,78,98,56
