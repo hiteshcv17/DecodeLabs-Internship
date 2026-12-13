@@ -1,0 +1,5 @@
+coupon_group,order_count,non_null_coupon_count,pct_of_orders,recorded_total_price,avg_total_price,avg_items_in_cart
+FREESHIP,313,313,26.08,335036.99,1070.41,5.53
+NO_COUPON (NULL),309,0,25.75,322401.41,1043.37,5.56
+WINTER15,292,292,24.33,302483.54,1035.9,5.38
+SAVE10,286,286,23.83,304840.02,1065.87,5.46
