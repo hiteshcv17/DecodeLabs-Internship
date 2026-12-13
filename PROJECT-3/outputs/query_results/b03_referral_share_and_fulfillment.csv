@@ -1,0 +1,6 @@
+referral_source,order_count,pct_of_orders,delivered_orders,delivered_rate_pct,cancelled_or_returned_orders,cancel_return_rate_pct,recorded_total_price
+Instagram,259,21.58,52,20.08,96,37.07,275285.45
+Email,250,20.83,60,24.0,108,43.2,261808.55
+Google,241,20.08,44,18.26,101,41.91,250441.48
+Facebook,228,19.0,42,18.42,98,42.98,250410.9
+Referral,222,18.5,33,14.86,94,42.34,226815.58
