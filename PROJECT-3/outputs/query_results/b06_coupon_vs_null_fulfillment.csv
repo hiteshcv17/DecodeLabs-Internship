@@ -1,0 +1,5 @@
+coupon_category,order_count,pct_of_orders,avg_items_in_cart,avg_recorded_total_price,delivered_rate_pct,cancel_return_rate_pct
+FREESHIP,313,26.08,5.53,1070.41,19.49,40.89
+No Coupon (NULL),309,25.75,5.56,1043.37,16.83,43.37
+WINTER15,292,24.33,5.38,1035.9,18.84,44.52
+SAVE10,286,23.83,5.46,1065.87,22.03,36.71
