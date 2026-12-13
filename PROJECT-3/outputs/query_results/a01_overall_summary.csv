@@ -1,0 +1,2 @@
+total_rows,distinct_orders,distinct_customers,orders_with_coupon,orders_without_coupon,recorded_gross_total,avg_recorded_order_value,min_order_value,max_order_value
+1200,1200,1189,891,309,1264761.96,1053.97,11.39,3456.4
