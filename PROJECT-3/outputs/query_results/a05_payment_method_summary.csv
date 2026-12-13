@@ -1,0 +1,6 @@
+payment_method,order_count,pct_of_orders,recorded_total_price,avg_total_price,min_total_price,max_total_price
+Online,258,21.5,262442.94,1017.22,17.24,3456.4
+Cash,246,20.5,259786.29,1056.04,11.39,3384.9
+Credit Card,234,19.5,263847.63,1127.55,14.06,3299.25
+Debit Card,232,19.33,232361.18,1001.56,18.2,3334.0
+Gift Card,230,19.17,246323.92,1070.97,23.53,3390.8
