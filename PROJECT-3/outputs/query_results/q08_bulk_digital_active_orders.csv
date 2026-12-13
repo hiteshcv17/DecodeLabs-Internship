@@ -1,0 +1,21 @@
+order_id,order_date,product,quantity,total_price,payment_method,order_status
+ORD200789,2023-08-17,Tablet,5,3456.4,Online,Delivered
+ORD201065,2023-10-30,Printer,5,3334.0,Debit Card,Delivered
+ORD201031,2023-02-28,Phone,5,3322.55,Debit Card,Pending
+ORD200463,2023-05-26,Laptop,5,3313.9,Debit Card,Shipped
+ORD200361,2024-06-29,Printer,5,3299.25,Credit Card,Delivered
+ORD200837,2025-06-14,Chair,5,3277.75,Online,Delivered
+ORD200540,2024-01-29,Laptop,5,3243.25,Online,Pending
+ORD200221,2024-02-23,Tablet,5,3196.85,Debit Card,Pending
+ORD200097,2025-01-21,Tablet,5,3097.6,Debit Card,Pending
+ORD200241,2023-05-16,Chair,5,3078.35,Online,Pending
+ORD200492,2023-10-25,Laptop,5,3032.6,Debit Card,Shipped
+ORD200816,2024-02-21,Tablet,5,2873.95,Credit Card,Pending
+ORD200000,2023-01-04,Monitor,5,2853.1,Debit Card,Shipped
+ORD200578,2024-10-10,Monitor,5,2830.35,Credit Card,Delivered
+ORD200883,2025-05-13,Printer,5,2807.4,Online,Delivered
+ORD200963,2024-03-11,Chair,5,2651.7,Online,Shipped
+ORD200446,2023-10-18,Laptop,5,2547.9,Online,Delivered
+ORD200925,2024-12-20,Monitor,5,2512.35,Online,Shipped
+ORD200114,2025-01-27,Monitor,5,2492.4,Online,Pending
+ORD200598,2024-04-26,Desk,5,2476.75,Credit Card,Pending
